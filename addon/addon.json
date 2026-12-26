@@ -1,0 +1,67 @@
+{
+  "manifest_version": 1,
+  "id": "pages-and-databases",
+  "name": "Pages and Databases",
+  "version": "1.2.0",
+  "description": "Works with Notion: your agents find what they need in your pages and databases, and write, update and comment on pages, with Notion's own tools.",
+  "author": {
+    "name": "APP(ideas)",
+    "url": "https://appideas.com"
+  },
+  "license": "MIT",
+  "icon": "icon.svg",
+  "sites": [
+    "notion.com"
+  ],
+  "shared_floors": false,
+  "server": {
+    "type": "remote",
+    "url": "https://mcp.notion.com/mcp",
+    "scopes": [
+      "default"
+    ],
+    "tools": [
+      "notion-get-self",
+      "notion-search",
+      "notion-fetch",
+      "notion-list-pages",
+      "notion-list-page-backlinks",
+      "notion-query-data-sources",
+      "notion-get-comments",
+      "notion-get-users",
+      "notion-get-teams",
+      "notion-get-file-content",
+      "notion-view-version",
+      "notion-get-version-changes",
+      "notion-get-async-task",
+      "notion-create-pages",
+      "notion-update-page",
+      "notion-create-comment",
+      "notion-move-pages",
+      "notion-create-database",
+      "notion-update-data-source",
+      "notion-create-view",
+      "notion-update-view"
+    ],
+    "everyday": [
+      "notion-get-self",
+      "notion-search",
+      "notion-fetch",
+      "notion-list-pages",
+      "notion-list-page-backlinks",
+      "notion-query-data-sources",
+      "notion-get-comments",
+      "notion-get-users",
+      "notion-get-teams",
+      "notion-get-file-content",
+      "notion-view-version",
+      "notion-get-version-changes",
+      "notion-get-async-task",
+      { "tool": "notion-update-page", "unless": ["allow_deleting_content", "template_id", "is_skill", "verification_status", "verification_expiry_days"] },
+      "notion-create-comment"
+    ]
+  },
+  "compatibility": {
+    "orchestratinator": ">=0.20.0"
+  }
+}

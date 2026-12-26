@@ -1,0 +1,88 @@
+{
+  "about": "Names only, written for this repository from the tool list Notion's server answered with on 2026-12-26 (66 tools): the tools the add-on may name, and what was decided for every argument of each tool that changes something. 'asks' belongs in the manifest's unless; 'runs' was read and may run without asking. 'everyday': false means the whole tool asks at every call. Every tool takes 'workspace', which chooses among the workspaces the sign-in covers.",
+  "tools": [
+    { "name": "notion-get-self" },
+    { "name": "notion-search" },
+    { "name": "notion-fetch" },
+    { "name": "notion-list-pages" },
+    { "name": "notion-list-page-backlinks" },
+    { "name": "notion-query-data-sources" },
+    { "name": "notion-get-comments" },
+    { "name": "notion-get-users" },
+    { "name": "notion-get-teams" },
+    { "name": "notion-get-file-content" },
+    { "name": "notion-view-version" },
+    { "name": "notion-get-version-changes" },
+    { "name": "notion-get-async-task" },
+    {
+      "name": "notion-create-pages",
+      "writes": true,
+      "everyday": false,
+      "required": ["pages"],
+      "asks": [],
+      "runs": ["pages", "creation_mode", "parent", "position", "allow_async", "workspace"],
+      "why": "Asks at every call: with is_skill inside an entry of pages the new page is a Skill that Notion turns on at once (seen), and with parent \"memory\" it is a memory. Both are read by the person's other AI assistants, and unless can see neither."
+    },
+    {
+      "name": "notion-update-page",
+      "writes": true,
+      "required": ["page_id", "command"],
+      "asks": ["allow_deleting_content", "template_id", "is_skill", "verification_status", "verification_expiry_days"],
+      "runs": ["page_id", "command", "properties", "full_width", "small_text", "new_str", "content", "content_updates", "position", "icon", "cover", "allow_async", "workspace"],
+      "why": "allow_deleting_content: lets an edit delete the pages and databases inside a page. template_id: applies a template to a page that is there. is_skill: makes a page instructions that other assistants follow, or stops that. verification_*: marks a page as checked, with the person as its owner."
+    },
+    {
+      "name": "notion-create-comment",
+      "writes": true,
+      "required": ["page_id"],
+      "asks": [],
+      "runs": ["page_id", "reply_to_comment_id", "discussion_id", "selection_with_ellipsis", "rich_text", "markdown", "workspace"],
+      "why": "It only adds: discussion_id and reply_to_comment_id reply, and change no comment."
+    },
+    {
+      "name": "notion-move-pages",
+      "writes": true,
+      "everyday": false,
+      "required": ["page_or_database_ids", "new_parent"],
+      "asks": [],
+      "runs": ["page_or_database_ids", "new_parent", "missing_properties", "workspace"],
+      "why": "It changes who can see the page."
+    },
+    {
+      "name": "notion-create-database",
+      "writes": true,
+      "everyday": false,
+      "required": [],
+      "asks": [],
+      "runs": ["parent", "title", "description", "is_inline", "schema", "database_type", "workspace"],
+      "why": "A new structure for everybody, and seldom needed."
+    },
+    {
+      "name": "notion-update-data-source",
+      "writes": true,
+      "everyday": false,
+      "required": ["data_source_id"],
+      "asks": [],
+      "runs": ["data_source_id", "statements", "title", "description", "is_inline", "in_trash", "page_layout", "workspace"],
+      "why": "It can drop a property with everybody's values in it, or put the database in Trash."
+    },
+    {
+      "name": "notion-create-view",
+      "writes": true,
+      "everyday": false,
+      "required": ["data_source_id", "name", "type"],
+      "asks": [],
+      "runs": ["data_source_id", "name", "type", "database_id", "parent_page_id", "dashboard_view_id", "show_data_source_title", "configure", "workspace"],
+      "why": "A new structure for everybody, and seldom needed."
+    },
+    {
+      "name": "notion-update-view",
+      "writes": true,
+      "everyday": false,
+      "required": ["view_id"],
+      "asks": [],
+      "runs": ["view_id", "name", "configure", "workspace"],
+      "why": "It changes what everybody sees in a view."
+    }
+  ]
+}

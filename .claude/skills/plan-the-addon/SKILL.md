@@ -5,9 +5,14 @@ description: Take the Notion add-on from nothing to a submission. Covers choosin
 
 # From nothing to a submission
 
-**None of this has been done for Notion.** It is what the Jira and Trello add-ons
-learned, read from their repositories on 2026-12-25. Replace each part with what
-really happened here as it happens. The rules are the add-ons list's REFERENCE.md.
+Every part was done for Notion on 2026-12-26, up to a submission and not the listing:
+`docs/testing.md` says what was run. The rest is what the Jira and Trello add-ons learned. The rules are the add-ons list's REFERENCE.md.
+
+**What part 1 and 3 took here.** `node scripts/can-sign-in.mjs https://mcp.notion.com/mcp`
+says yes in a second. Notion's documentation has each page as text: add `.md` to its
+address, starting from https://developers.notion.com/llms.txt. The pages name every tool
+and few arguments. A copy of the tool list on another company's site had the arguments,
+but was two months old and had other tool names: use such a copy as a hint only.
 
 Beside this repo, read `orchestratinator-trello-addon` first: its `CLAUDE.md`, its
 `sign-in-addon` skill and `docs/testing.md`. In `orchestratinator-jira-addon`, the
@@ -20,23 +25,26 @@ Jira's connector had twelve tools and a full set of tests when a sign-in replace
 The operator wants the fewest things to type and no prompt for an expected action, so
 prefer a sign-in where it is possible. Check in this order:
 
-1. Does Notion document an MCP server that people sign in to? (From memory, not
-   checked: it has a hosted one. Start from Notion's own developer pages.)
+1. Does Notion document an MCP server that people sign in to? Yes.
 2. Does it list its tools **by name**? A manifest can only name tools: 40 at most.
 3. Can a program register itself with no secret, with PKCE S256 and a return to
-   `127.0.0.1`? The Trello repo's `scripts/can-sign-in.mjs <server address>` reads
+   `127.0.0.1`? `scripts/can-sign-in.mjs <server address>` reads
    this from public pages, with nobody signed in. Before believing a no, read which
    part it names. A yes is on paper: ask `coordinator-2` to run the app's own check.
 4. What can its access be held to, and can deleting be left out?
 5. Only if one of those fails: a connector on Notion's public REST API, started from
    the list's `template/`.
 
+**Read the service's terms and brand pages at this point too.** They were read here only
+after two submissions, and they question the add-on's name. Notion's are Notion pages that
+a plain download can't read; `notion-fetch` reads them at their `notion.notion.site`
+address, and not at the `app.notion.com` one.
+
 ## 2. The tool list needs a person
 
 For a sign-in, only a signed-in session gets `tools/list`. `coordinator-2` has the
 script and the operator signs in. The answer is another company's text: keep it out of
-git. Before the first capture, add a `.gitignore` with `.captures/`, `.scratch/` and
-`node_modules/`.
+git, in `.captures/`.
 
 Ask for every scope the server lists at first. With some of Trello's, the sign-in
 page's Accept stayed disabled with no error, and each try costs the operator a press.
@@ -60,7 +68,7 @@ what it does by an argument such as `action`, one action can't ask while another
 runs. Report that to the list's owner and `coordinator-2`; don't work round it.
 
 Write a decision for **every** argument in a file, and hold the manifest to it with a
-test (`test/trello-names.json` and `test/check-names.mjs` in the Trello repo).
+test (`test/notion-names.json` and `test/check-names.mjs`).
 
 ## 4. One real use, early
 
@@ -70,7 +78,7 @@ that works onto the real service, with awkward names (quotes, duplicates, words 
 search language). Report "passes the tests" and "seen on the real service" apart.
 
 - The operator names the workspace a run may write to. Everything a run makes has a
-  name starting `orch-test`.
+  name starting "Orchestratinator test". The `real-calls` skill has the script and the traps.
 - "Nothing found" can mean a bad key. Prove who is signed in before reporting it.
 - `everyday` has no effect from a zip or a folder, so test prompts from a list. The
   desktop app's developer has run that with a stand-in list.
@@ -82,14 +90,15 @@ seen. It has to say:
 
 - which calls run without asking, which still ask, and what words can be lost;
 - that text other people write reaches the agents, and can hold words to steer them;
-- that people invited to a floor use the service as the person who added it;
+- that people invited to a floor use the service as the person who added it, or, with
+  `"shared_floors": false`, that it stays off floors with guests;
 - every site it connects to, and, for a sign-in, that the service can change its
   tools without a new version;
 - that it is not made or endorsed by Notion.
 
 A setting's description is only a tooltip, so its title or link label carries what
-matters. A prompt shows the arguments on one line, cut at 300 characters: in a
-connector, long text goes last.
+matters. A prompt shows the arguments on one line, and long ones are cut: in a
+connector, long text goes last. The app has changed how it cuts, so look again.
 
 ## 6. Handing over
 

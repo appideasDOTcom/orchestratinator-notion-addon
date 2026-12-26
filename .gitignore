@@ -1,0 +1,6 @@
+# Another company's text, readings of a real workspace, and work copies.
+.captures/
+.scratch/
+node_modules/
+.DS_Store
+.claude/settings.local.json
