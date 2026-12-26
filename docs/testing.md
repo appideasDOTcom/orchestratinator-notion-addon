@@ -112,7 +112,8 @@ Since then the app changed this, in 0.20.0, the first version this add-on runs o
 
 ### Still standing in the operator's workspace
 
-As last read on 2026-12-26. **The operator deletes these by hand after the listing** (20397).
+As last read on 2026-12-26. 1.2.0 was listed that day, so
+**the operator can delete these by hand now** (20397).
 All of it is under one private page, so moving "Orchestratinator test" to Trash takes the rest:
 
 - `Orchestratinator test "quoted" AND page`, with comments and a small text file,
@@ -133,6 +134,7 @@ run's sign-ins were ended at Notion too, by `coordinator-2`'s word (20411).
 
 | Date | What | `npm test` | Breakages | Lint | Names against the server's list |
 |---|---|---|---|---|---|
+| 2026-12-26 | Listed: 1.2.0 on the public list, `main` d392241. The archive and each file downloaded from there are the same as `addon/` here | | | | |
 | 2026-12-26 | After QA's audit: three more README warnings held, and `make-submission.sh` no longer takes this repository for a list without git. `addon/` and its archive are the same as submission 4. See [the audit](qa-audit-2026-12-26.md) | 115 of 115 | 93 of 93 red | clean | "21 tools. Nothing wrong." |
 | 2026-12-26 | Submission 4, version 1.2.0, the operator's number for the list (20376): the version and the README's line on new pages. `pages-and-databases-1.2.0.tgz`, 3766 bytes, sha256 `db2cf982803a0a8e0507cd7451b0d7b7e83ec84966b01ca810500d1d464283b9` | 114 of 114 | 89 of 89 red | clean | "21 tools. Nothing wrong." |
 | 2026-12-26 | Submission 3, version 0.1.2, read and passed by the list's owner (20354): the name "Pages and Databases", its id, off shared floors, README. `pages-and-databases-0.1.2.tgz`, 3753 bytes, sha256 `6f29eb201e4639bb22eb9c07f210520d93cdd2d21186ef0e5353aa888e6e00c0` | 114 of 114 | 89 of 89 red | clean | "21 tools. Nothing wrong." |

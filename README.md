@@ -6,4 +6,4 @@ The Notion add-on for the [APP(ideas) Orchestratinator](https://appideas.com/orc
 - [docs/design.md](docs/design.md) says why it is as it is, and [docs/testing.md](docs/testing.md) how it is tested.
 - [docs/qa-audit-2026-12-26.md](docs/qa-audit-2026-12-26.md) is the audit before the listing, with the known gaps.
 
-It is not on the public list yet. It is not made or endorsed by Notion.
+Version 1.2.0 is on the [public list](https://github.com/appideasDOTcom/orchestratinator-add-ons). It needs Orchestratinator 0.20.0 or later. It is not made or endorsed by Notion.

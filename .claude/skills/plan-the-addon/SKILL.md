@@ -1,11 +1,11 @@
 ---
 name: plan-the-addon
-description: Take the Notion add-on from nothing to a submission. Covers choosing between a sign-in and a connector before any code, getting the service's tool list, deciding which tools run without asking, what the README must say, testing on the real service, and handing over. Use when design or building starts, when choosing or changing tools, and before a submission.
+description: Take the Notion add-on from nothing to a submission. Covers choosing between a sign-in and a connector before any code, getting the service's tool list, deciding which tools run without asking, what the README must say, testing on the real service, handing over, a QA audit round, and the pull request to the public list. Use when design or building starts, when choosing or changing tools, before a submission, when QA sends findings, and when listing a version.
 ---
 
 # From nothing to a submission
 
-Every part was done for Notion on 2026-12-26, up to a submission and not the listing:
+Every part was done for Notion on 2026-12-26, the listing included:
 `docs/testing.md` says what was run. The rest is what the Jira and Trello add-ons learned. The rules are the add-ons list's REFERENCE.md.
 
 **What part 1 and 3 took here.** `node scripts/can-sign-in.mjs https://mcp.notion.com/mcp`
@@ -113,8 +113,8 @@ whom. Submissions 1 to 4 went this way on 2026-12-26.
 For a finding from QA, or a later version. Each of these was missed or nearly missed once:
 
 1. **The version is in three files**: `addon/addon.json`, `package.json` and
-   `package-lock.json` (twice). A test holds them together. Before the listing, 1.2.0 stays
-   as it is (20376). Once it is listed, any change needs a higher one, which the operator picks.
+   `package-lock.json` (twice). A test holds them together. 1.2.0 is
+   listed, so any change needs a higher one, which the operator picks.
 2. **A README sentence is in up to three places**: `addon/README.md`, its promise in
    `test/manifest.test.mjs`, and `test/breakages.mjs`. Search all three for a few words of it.
    "NOT THERE" from the breakages means that a row looks for words that have gone.
@@ -128,8 +128,50 @@ For a finding from QA, or a later version. Each of these was missed or nearly mi
 
 Notion can change its tools with no new version here. A fresh list needs a person's sign-in.
 
-## 8. The public list
+## 8. A QA round
 
-Not done for this add-on. It is the operator's to allow, after QA. Follow `release-to-list`
-in the Jira repo, with these differences: the folder is `add-ons/pages-and-databases/`, and
-the owner line for that id is already in the list's `CODEOWNERS` (20354).
+Done on 2026-12-26. QA's message names its report, in QA's own repository beside this one's
+parent folder. Read it whole, its `evidence/` and its `scripts/current/` too.
+
+1. Fix each finding with a test and a line in `test/breakages.mjs`, or say why not. QA's list of
+   README sentences that no test holds is long. Only a missing warning or "asks" is a finding.
+2. Run QA's own breakage script on a copy of this repo, never in its tree:
+   `node <QA's>/scripts/current/sign-in-breakages.mjs <copy> addon <empty folder> test/manifest.test.mjs`.
+3. For coverage, also on a copy: `NODE_V8_COVERAGE=<folder> npm test`, then
+   `npx --yes c8@10.1.3 report --all --temp-directory <folder> --include 'scripts/**' --include 'test/**' --exclude none`.
+   Without `--exclude none` it leaves out `test/` and says nothing.
+4. Write `docs/qa-audit-<date>.md` in the shape of the last one. Mark each figure "QA" or "own",
+   and only what was measured. No private paths, message numbers or people's names.
+5. Send one message when the fixes and the report are both ready, then leave the tree still.
+   **A pass covers the tree QA measured.** If a file changes after it, say so at once, mark the
+   figures "own", and let QA measure again: that happened with `make-submission.sh`.
+
+## 9. The public list
+
+Done for 1.2.0 on 2026-12-26, pull request 6. The commands, with Node 24 first on
+`PATH`, `R` for this repo and `V` for the version (`release-to-list` in the Trello repo has more):
+
+```sh
+W=$(mktemp -d /tmp/notion-list-XXXXXX)      # inside no other repository
+git clone -q https://github.com/chrisostmo/orchestratinator-add-ons.git "$W/clone"; cd "$W/clone"
+git fetch -q https://github.com/appideasDOTcom/orchestratinator-add-ons.git main
+git switch -q --no-track -c "add-pages-and-databases-$V" FETCH_HEAD
+node tools/pack.mjs "$R/addon" && node tools/check.mjs    # the sha256 must be the one QA measured
+# after the operator's yes, and each push as a command of its own:
+git add add-ons/pages-and-databases index.json && git commit -m "Add Pages and Databases $V"
+node tools/check.mjs --base <the main you started from>
+git push git@github.com:chrisostmo/orchestratinator-add-ons.git <commit>:refs/heads/add-pages-and-databases-$V
+gh pr create -R appideasDOTcom/orchestratinator-add-ons --base main --head "chrisostmo:add-pages-and-databases-$V" --title "Add Pages and Databases $V" --body-file <file>
+```
+
+That clone is the only place where this agent commits or pushes, and only after that yes.
+Pull request 6 is the pattern for the text. What this time added:
+
+- Make the clone and write the text early. Pack only from the `main` that has the listing before
+  yours: `index.json` changes with each one.
+- `check --base` reads commits, so it runs after the commit and before the push.
+- `gh pr checks --watch` ends when `check` is green, before `judge` has started. Until `judge` is
+  green the pull request reads BLOCKED. Ask again for a minute.
+- The yes for the commit, the push and the pull request is typed by the operator in this window.
+  The operator merges.
+- After the merge, download the archive and the files from `main` and compare them with `addon/`.
