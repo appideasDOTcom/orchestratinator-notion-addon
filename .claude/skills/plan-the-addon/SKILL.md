@@ -102,9 +102,34 @@ connector, long text goes last. The app has changed how it cuts, so look again.
 
 ## 6. Handing over
 
-Raise the version for every submission. Run the tests, then the `addon-kit` tools.
-Send the pack with `send_file` to `orchestratinator-add-ons` and `coordinator-2`, with
-its size, its sha256, what changed, and what was seen on real Notion and by whom.
-`appideas-designer` makes the icon, and `appideas-qa` audits before listing. The
-public list takes a pull request, which is the operator's to allow: see
-`release-to-list` in the Jira repo.
+`scripts/make-submission.sh <next number>` validates, packs, checks and bundles, prints the
+two sums and shows what differs from the submission before. Send the bundle with `send_file`
+to `orchestratinator-add-ons`, `coordinator-2` and, when a word or the icon changed,
+`appideas-designer`. Say what changed, the sums, and what was seen on real Notion and by
+whom. Submissions 1 to 4 went this way on 2026-12-26.
+
+## 7. Changing a version that is finished
+
+For a finding from QA, or a later version. Each of these was missed or nearly missed once:
+
+1. **The version is in three files**: `addon/addon.json`, `package.json` and
+   `package-lock.json` (twice). A test holds them together. Before the listing, 1.2.0 stays
+   as it is (20376). Once it is listed, any change needs a higher one, which the operator picks.
+2. **A README sentence is in up to three places**: `addon/README.md`, its promise in
+   `test/manifest.test.mjs`, and `test/breakages.mjs`. Search all three for a few words of it.
+   "NOT THERE" from the breakages means that a row looks for words that have gone.
+3. **A tool or an `unless` name** also needs its decision in `test/notion-names.json`, and its
+   row in `docs/design.md`. Then hold it to the real list, with the folder first:
+   `node test/check-names.mjs addon test/notion-names.json <the server's answer>`.
+4. Run `npm test`, `npm run lint` and `npm run test:breakages` on Node 24, from `addon-kit`.
+   The breakages take about a minute: ask for the run slot first (`channel-check`).
+5. Make the next submission, send it, and add its row to `docs/testing.md`. The sums that QA
+   measured no longer hold, so say so.
+
+Notion can change its tools with no new version here. A fresh list needs a person's sign-in.
+
+## 8. The public list
+
+Not done for this add-on. It is the operator's to allow, after QA. Follow `release-to-list`
+in the Jira repo, with these differences: the folder is `add-ons/pages-and-databases/`, and
+the owner line for that id is already in the list's `CODEOWNERS` (20354).

@@ -19,9 +19,14 @@ beside it:
 ```sh
 N24=$(ls -d "$HOME"/.nvm/versions/node/v24.*/bin | tail -1); export PATH="$N24:$PATH"
 WORK=$(mktemp -d)
-rsync -a --exclude .git ../orchestratinator-add-ons/ "$WORK/kit/"
+mkdir "$WORK/kit"
+git -C ../orchestratinator-add-ons archive origin/main | tar x -C "$WORK/kit"
 cd "$WORK/kit"
 ```
+
+**Use `origin/main`, not the files in the checkout.** The checkout may be on an older branch.
+On 2026-12-26 its tools refused this good add-on with "shared_floors is not a field of
+manifest_version 1.", and `origin/main`'s passed it. It is only as new as the last fetch.
 
 Without that checkout, clone
 https://github.com/appideasDOTcom/orchestratinator-add-ons. Copy again before each

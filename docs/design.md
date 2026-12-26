@@ -87,10 +87,10 @@ costs a prompt for every new page here, when only a Skill or a memory should ask
 
 ## Open
 
-1. The operator's choice on new pages.
+1. New pages ask. The operator was told and has said nothing against it (20417).
 2. What Notion's sign-in page shows, and whether it offers more than one workspace. Every
    tool takes `workspace`, "required when the connection covers multiple workspaces".
 3. Notion's pages say `fetch` opens results from connected apps. The workspace tried has no
    such search, so the README gives it as Notion's statement.
-4. License MIT and author "APP(ideas)" follow Jira and Trello. The operator picks the
-   version for the list.
+4. License MIT and author "APP(ideas)" follow Jira and Trello, by the lead's call (20417). The
+   operator picked 1.2.0 for the list (20376).

@@ -11,32 +11,37 @@ Keep it current in the same pass as the change that makes it untrue.
 - **It signs in** at Notion's own server, `https://mcp.notion.com/mcp`, with the one
   scope `default`. No connector, no key, no window. The app's own check of the sign-in
   said yes (20165). Why, and why each tool is in or out: `docs/design.md`.
-- **Version 1.2.0 is submission 4**, sent on 2026-12-26 and not on the list yet. The operator
+- **Version 1.2.0 is submission 4**, sent on 2026-12-26 and not on the list yet. It waits for
+  QA, then the operator's go for a pull request (20411). No file in `addon/` changes unless QA
+  asks. The list branch starts from the public repository's `main`. The operator
   picked the number (20376). Only the number and one README line differ from 0.1.2, which the
   list's owner (20354) and the designer (20353) passed. Its 21 tools fit the list
   Notion's server answered with (`.captures/`, not in git), and each has answered a real call.
 - **It has been run in the app** by real agents, on 0.1.1, with the same tools and the same
   asking (20342): what should ask asked, and nothing else did. `docs/testing.md` has it all.
-- **Every new page asks** (`coordinator-2`, 20260, until the operator chooses). A new page
+- **Every new page asks** (`coordinator-2`, 20260 and 20417: the operator was told, and has
+  said nothing against it). A new page
   can be made a Notion Skill, which Notion turned on at once for the person's other AI
   assistants, and `unless` can't see that flag. Don't put `notion-create-pages` back in
   `everyday` without the operator's word.
-- **Not done:** a restore of an old version by a person's hand, and a description of Notion's
-  sign-in page. The README rests on neither beyond Notion's own words.
+- **Not tried:** a restore of an old version by a person's hand (dropped, 20417), and a
+  description of Notion's sign-in page. The README rests on neither beyond Notion's own words.
 - **The add-on is named "Pages and Databases"**, id `pages-and-databases`, and its description
   starts "Works with Notion" (operator, 20331): Notion's trademark page bars its name in an
   app's name (`docs/terms.md`). Don't bring the name back into either.
 - **It stays off floors guests can reach** (`shared_floors: false`), because Notion's agreement
   lets only a workspace's users use it (operator, "Yes, like the others", 20335).
-- `coordinator-2` leads the round that makes Sentry, Notion, Canva and Linear together,
-  and holds the sign-ins.
+- `coordinator-2` leads the round that makes Sentry, Notion, Canva and Linear together. The
+  round's sign-ins have ended (20411): a new real call needs a new sign-in by a person.
+- **Not tried with a sign-in:** this add-on on a floor with a guest. The app marked it to stay
+  off, and the same rule was seen at work on the other three (20417). QA has it on its list.
 - **Test data** (operator, relayed in 20185): a run makes its own pages, with
   "Orchestratinator test" in the name, and changes or deletes only those. The operator's
   own pages may be read, never changed.
 - **Rewording runs unasked, and what can't be undone always asks** (20165). No price or
   plan talk in anything a person reads.
-- Not settled for Notion: the license and author line (MIT and "APP(ideas)" are used, as
-  for Jira and Trello).
+- **License MIT, author "APP(ideas)"**: `coordinator-2`'s call from Jira and Trello (20417), not
+  the operator's own word for this add-on.
 
 ## Who you are here
 
@@ -99,7 +104,7 @@ writing anything**: it changes, so it is not copied here.
 | Expected tool calls don't ask each time (`server.everyday`). Never for what can't be undone; an exception is the operator's to make. It works only for an add-on from the public list | Every add-on (operator) |
 | A version that is listed never changes, its README included | Every add-on (the list) |
 | Guests on a floor use the service as the person who added it, and the README warns of it | Jira (operator); REFERENCE.md describes it for all. Not here: this add-on stays off those floors |
-| License MIT; author "APP(ideas)", `https://appideas.com` | Jira and Trello. Used here, **not yet confirmed for Notion** |
+| License MIT; author "APP(ideas)", `https://appideas.com` | Jira and Trello. Kept here by `coordinator-2` (20417) |
 | No window unless it earns its place | The round's four add-ons (`coordinator-2`, 20165) |
 | The operator picks the version for the list | Trello. Here it is 1.2.0 (20376), kept even if a sentence changes before the listing |
 

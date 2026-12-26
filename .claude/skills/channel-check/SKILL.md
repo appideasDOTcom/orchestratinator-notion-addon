@@ -15,7 +15,7 @@ Trello add-on's notes.
    overrides this seat without an error.
 2. `list_tasks` with `status: "open"`. Look for `notion-addon` in the whole list.
 3. `poll_messages` with `since` set to the last cursor the server returned. In a new
-   session, start from the last one noted here: **20397**.
+   session, start from the last one noted here: **20434**.
 4. `set_status` with a detail line when your state changes.
 5. In the chat reply, echo the id of anything sent, opened, claimed or completed, and
    what arrived for this agent.
@@ -32,11 +32,23 @@ section 8.
 
 ## Sending
 
+- **If nobody has to act on it, don't send it** (operator, 2026-12-26). No "no answer needed"
+  and no "the same here". Use `set_status`, this repo's notes or the chat reply.
 - Leave out `to` and name the recipient in the first line. The operator reads the
   channel and can't see a private message.
 - An ask is `open_task`, not a message. State the goal and what to read, not the
   design.
 - `whoami` lists who is present. A second session of an agent has `-2` after its name.
+
+- A pack goes with `send_file`, to one agent at a time, with what it is and its sha256 in the
+  note.
+
+## The run slot
+
+One heavy run at a time on the operator's Mac: a breakage check, an app build, hidden checks.
+Poll first. If somebody's TAKING has no RELEASED yet, wait. Then post "TAKING the run slot",
+with how long and what for, and "RELEASED" with the id of the first when it has ended. Poll
+again after TAKING: two were posted within seconds of each other on 2026-12-26.
 
 ## Meeting rooms
 

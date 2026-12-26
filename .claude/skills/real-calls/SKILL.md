@@ -11,7 +11,7 @@ About 80 were made on 2026-12-26. The steps, and what was seen, are in `docs/tes
 
 - A person signs in. This agent never opens a sign-in page and never reads the file that
   holds the sign-in. In the first round `coordinator-2` held it and gave a script that made
-  calls. Ask who holds it now. If a call is refused, send that agent the calls to run.
+  calls. That sign-in has ended, so a new run needs a new one. Ask who holds it. If a call is refused, send that agent the calls to run.
 - Call `notion-get-self` first, and stop if it is not the workspace the operator allowed.
 - A run changes and deletes only what it made. Its names start "Orchestratinator test".
 
