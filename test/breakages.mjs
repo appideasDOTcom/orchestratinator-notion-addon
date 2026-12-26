@@ -61,6 +61,9 @@ const breakages = {
     ['**It stays off floors that have guests.**', ''],
     ['the question may not show that', 'and always shows that'],
     ['is not made or endorsed by Notion', 'is made by Notion'],
+    ['Notion keeps earlier versions of a page [for a limited time](https://www.notion.com/help/duplicate-delete-and-restore-content), and a person who can edit the page can restore one. ', ''],
+    [' Earlier versions of the page have the old value, for the same limited time.', ''],
+    [' Other assistants you connected to Notion may follow or read these.', ''],
   ]],
   'package-lock.json': [MANIFEST, [['"version": "', '"version": "9']]],
   'test/check-names.mjs': [MANIFEST, [
@@ -79,6 +82,7 @@ const breakages = {
   'scripts/make-submission.sh': [SCRIPTS, [
     ['\'\' | 0* | *[!0-9]*)', '\'\')'],
     ['0* | ', ''],
+    ['[ -e "$list/.git" ] && ', ''],
   ]],
   'scripts/can-sign-in.mjs': [SCRIPTS, [
     ['first.status < 400 || ', ''],

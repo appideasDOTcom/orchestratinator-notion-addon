@@ -27,8 +27,9 @@ bundle="$out/$id-$version-submission-$number.tgz"
 rm -rf "$copy"
 mkdir -p "$copy" "$out"
 # The public list is origin/main. The files in the checkout may be an older branch,
-# whose tools refuse a good add-on. Without git, take the files as they are.
-if main=$(git -C "$list" rev-parse --short --verify --quiet origin/main 2>/dev/null); then
+# whose tools refuse a good add-on. Without git, take the files as they are. Look for
+# .git first: in a plain folder inside another repository, git answers for that one.
+if [ -e "$list/.git" ] && main=$(git -C "$list" rev-parse --short --verify --quiet origin/main 2>/dev/null); then
   git -C "$list" archive origin/main | tar x -C "$copy"
   echo "The list's tools: origin/main, $main, as last fetched"
 else

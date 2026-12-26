@@ -208,9 +208,9 @@ const promises = {
   'asks: moving': '- move a page or a database',
   'asks: databases': '- make a database, or change one\'s properties or views',
   'replacing text': '- **Replace or remove any text on a page**, the whole page\'s text included.',
-  'when old words are lost': 'After that, the old words are lost.',
-  'replacing a property': '- **Replace a property\'s whole value.** Where a property holds several people, tags, files or linked pages, an agent can drop some of them.',
-  'Skills and memories': '- **Change instructions your other AI assistants follow.** An agent can edit the words of a Notion Skill or of a memory you saved in Notion.',
+  'when old words are lost': 'Notion keeps earlier versions of a page [for a limited time](https://www.notion.com/help/duplicate-delete-and-restore-content), and a person who can edit the page can restore one. After that, the old words are lost.',
+  'replacing a property': '- **Replace a property\'s whole value.** Where a property holds several people, tags, files or linked pages, an agent can drop some of them. Earlier versions of the page have the old value, for the same limited time.',
+  'Skills and memories': '- **Change instructions your other AI assistants follow.** An agent can edit the words of a Notion Skill or of a memory you saved in Notion. Other assistants you connected to Notion may follow or read these.',
   // Seen: a page or database tag with no address, in an edit, makes one. is_skill on the tag was ignored.
   'a new page by an edit': '- **Put a plain new page or database inside a page**, as part of an edit. It can\'t be a Notion Skill, and everyone who can read the page can read it.',
   'mentions': '- **Mention people** in a page or a comment, which can notify them.',

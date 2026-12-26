@@ -2,7 +2,9 @@
 // asks a stand-in service on this computer; nothing here leaves it.
 import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
+import { cpSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import http from 'node:http';
+import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
@@ -177,4 +179,27 @@ test('make-submission takes a number, and then looks for the list', async () => 
   const { status, said } = await run('sh', [path.join(scripts, 'make-submission.sh'), '10', '/no-such-folder']);
   assert.equal(status, 2, said);
   assert.match(said, /No add-ons repository at \/no-such-folder/);
+});
+
+test('make-submission takes a list without git as it is, inside another repository too', async () => {
+  const around = mkdtempSync(path.join(tmpdir(), 'notion-list-'));
+  try {
+    const git = (...words) => run('git', ['-C', around, '-c', 'user.name=test', '-c', 'user.email=test@example.com', '-c', 'commit.gpgsign=false', ...words]);
+    for (const words of [['init', '-q'], ['commit', '-q', '--allow-empty', '-m', 'test'], ['update-ref', 'refs/remotes/origin/main', 'HEAD']]) {
+      const { status, said } = await git(...words);
+      assert.equal(status, 0, said);
+    }
+    for (const part of ['addon', 'scripts']) cpSync(path.join(scripts, '..', part), path.join(around, part), { recursive: true });
+    const list = path.join(around, 'list');
+    mkdirSync(path.join(list, 'tools'), { recursive: true });
+    writeFileSync(path.join(list, 'tools', 'validate.mjs'), 'console.log("validate was found");');
+    writeFileSync(path.join(list, 'tools', 'pack.mjs'), '');
+    // This pack makes nothing, so the script stops there.
+    const { status, said } = await run('sh', [path.join(around, 'scripts', 'make-submission.sh'), '10', list]);
+    assert.equal(status, 1, said);
+    assert.match(said, /The list's tools: the files in /);
+    assert.match(said, /validate was found/);
+  } finally {
+    rmSync(around, { recursive: true, force: true });
+  }
 });

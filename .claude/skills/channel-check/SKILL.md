@@ -15,7 +15,7 @@ Trello add-on's notes.
    overrides this seat without an error.
 2. `list_tasks` with `status: "open"`. Look for `notion-addon` in the whole list.
 3. `poll_messages` with `since` set to the last cursor the server returned. In a new
-   session, start from the last one noted here: **20434**.
+   session, start from the last one noted here: **20477**.
 4. `set_status` with a detail line when your state changes.
 5. In the chat reply, echo the id of anything sent, opened, claimed or completed, and
    what arrived for this agent.

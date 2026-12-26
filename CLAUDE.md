@@ -11,11 +11,12 @@ Keep it current in the same pass as the change that makes it untrue.
 - **It signs in** at Notion's own server, `https://mcp.notion.com/mcp`, with the one
   scope `default`. No connector, no key, no window. The app's own check of the sign-in
   said yes (20165). Why, and why each tool is in or out: `docs/design.md`.
-- **Version 1.2.0 is submission 4**, sent on 2026-12-26 and not on the list yet. It waits for
-  QA, then the operator's go for a pull request (20411). No file in `addon/` changes unless QA
-  asks. The list branch starts from the public repository's `main`. The operator
-  picked the number (20376). Only the number and one README line differ from 0.1.2, which the
-  list's owner (20354) and the designer (20353) passed. Its 21 tools fit the list
+- **Version 1.2.0 is submission 4**, sent on 2026-12-26 and not on the list yet. It
+  passed QA with nothing to change in `addon/` (20477): `docs/qa-audit-2026-12-26.md`. It waits for
+  the operator's go for a pull request, which comes through `appideas-qa`. Until it is listed,
+  change nothing in `addon/`, `scripts/` or `test/` unless QA asks. The list branch starts from
+  the public repository's `main`. The operator picked the number (20376). Only the number and one
+  README line differ from 0.1.2, which the list's owner (20354) and the designer (20353) passed. Its 21 tools fit the list
   Notion's server answered with (`.captures/`, not in git), and each has answered a real call.
 - **It has been run in the app** by real agents, on 0.1.1, with the same tools and the same
   asking (20342): what should ask asked, and nothing else did. `docs/testing.md` has it all.
