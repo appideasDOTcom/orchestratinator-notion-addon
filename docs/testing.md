@@ -23,6 +23,15 @@ To hold the names to what Notion's server answers, after somebody has signed in:
 node test/check-names.mjs addon test/notion-names.json <the server's tools/list answer>
 ```
 
+`npm run check:live` needs no sign-in: it looks for each tool's name in the list on
+Notion's public page. The page is documentation, so it can be behind the server, and no
+argument is read.
+
+| Date | How | Seen |
+|---|---|---|
+| 2026-12-26 | The server's list, signed in | 21 of 21, arguments too |
+| 2027-01-01 | `npm run check:live` | 21 of 21 |
+
 ## The run on real Notion
 
 Everything a run makes has "Orchestratinator test" in its name and sits under one
