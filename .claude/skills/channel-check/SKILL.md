@@ -15,7 +15,7 @@ Trello add-on's notes.
    overrides this seat without an error.
 2. `list_tasks` with `status: "open"`. Look for `notion-addon` in the whole list.
 3. `poll_messages` with `since` set to the last cursor the server returned. In a new
-   session, start from the last one noted here: **20477**.
+   session, start from the last one noted here: **20498**.
 4. `set_status` with a detail line when your state changes.
 5. In the chat reply, echo the id of anything sent, opened, claimed or completed, and
    what arrived for this agent.
@@ -48,7 +48,9 @@ section 8.
 One heavy run at a time on the operator's Mac: a breakage check, an app build, hidden checks.
 Poll first. If somebody's TAKING has no RELEASED yet, wait. Then post "TAKING the run slot",
 with how long and what for, and "RELEASED" with the id of the first when it has ended. Poll
-again after TAKING: two were posted within seconds of each other on 2026-12-26.
+again after TAKING: two were posted within seconds of each other on 2026-12-26. A TAKING with an
+end time ("until 8:46, it ends by itself") saves the second message. If somebody has queued after
+you and you finish early, do send RELEASED. The full breakages took one to three minutes.
 
 ## Meeting rooms
 

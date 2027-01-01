@@ -15,6 +15,7 @@ import { fileURLToPath } from 'node:url';
 
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const MANIFEST = 'test/manifest.test.mjs';
+const LIVE = 'test/check-live.test.mjs';
 const SCRIPTS = 'test/scripts.test.mjs';
 const TOGETHER = Math.max(2, availableParallelism() - 2);
 
@@ -66,6 +67,14 @@ const breakages = {
     [' Other assistants you connected to Notion may follow or read these.', ''],
   ]],
   'package-lock.json': [MANIFEST, [['"version": "', '"version": "9']]],
+  'scripts/check-live.mjs': [LIVE, [
+    ['if (answer.status !== 200) stop', 'if (false) stop'],
+    ['(?<![\\\\w-])', ''],
+    ['(?![\\\\w-])', ''],
+    ['if (gone.length === names.length) stop', 'if (false) stop'],
+    ['if (gone.length) say', 'if (false) say'],
+    ['gone.length ? 1 : 0', '0'],
+  ]],
   'test/check-names.mjs': [MANIFEST, [
     ['for (const name of twice(server.tools)) fault', 'for (const name of []) fault'],
     ['for (const name of twice(entries.map(({ tool }) => tool))) fault', 'for (const name of []) fault'],
